@@ -4,176 +4,331 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>mrpoundsign — Open-Source Creator &amp; Livestreaming Suite</title>
-  <meta name="description" content="Open-source desktop applications and tools for livestreamers, viewers, VTubers, and vector artists: PoundControl, TownCrier, Hearsay, SVGTuber, and InkAnim.">
+  <meta name="description" content="Open-source desktop applications and tools for livestreamers, viewers, VTubers, and vector artists: TownCrier, PoundControl, Hearsay, SVGTuber, and InkAnim.">
   <link rel="canonical" href="https://mrpoundsign.com/">
   <meta name="google-site-verification" content="RJ-0Jr9dzDzeXes7Bo1_Vgc5GKHw8R2ADLe-tBge_tU" />
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mrpoundsign.com/">
+  <meta property="og:title" content="mrpoundsign — Open-Source Creator &amp; Livestreaming Suite">
+  <meta property="og:description" content="Open-source desktop applications and tools for livestreamers, viewers, VTubers, and vector artists: TownCrier, PoundControl, Hearsay, SVGTuber, and InkAnim.">
+  <meta property="og:image" content="https://mrpoundsign.com/TownCrier/screenshots/dashboard.png">
   <style>
     :root {
+      color-scheme: dark;
       --bg-color: #0F172A;
       --card-bg: #1E293B;
+      --card-bg-elevated: #162235;
       --border-color: #334155;
+      --border-bright: #475569;
       --text-main: #F8FAFC;
       --text-muted: #94A3B8;
       --accent: #38BDF8;
       --accent-hover: #0284C7;
-      --accent-green: #22C55E;
       --code-bg: #0B1120;
       --badge-bg: rgba(56, 189, 248, 0.12);
-      --badge-text: #38BDF8;
+      --badge-text: #7DD3FC;
     }
-    * {
+
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-    body {
+
+    html {
       background-color: var(--bg-color);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
-      padding: 2.5rem 1.5rem 5rem;
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
     }
+
+    body {
+      min-block-size: 100dvh;
+      background-color: var(--bg-color);
+      background-image: radial-gradient(ellipse 80% 420px at 50% -120px, rgba(56, 189, 248, 0.12), transparent 70%);
+      color: var(--text-main);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      inline-size: auto;
+      block-size: auto;
+      margin: 0;
+      padding: 0.55rem 0.95rem;
+      clip-path: none;
+      overflow: visible;
+      z-index: 200;
+      background-color: var(--accent);
+      color: #0B1120;
+      font-weight: 700;
+      border-radius: 7px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .container {
-      max-width: 920px;
-      margin: 0 auto;
+      max-width: 1140px;
+      margin-inline: auto;
+      padding-inline: 1.5rem;
     }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-      padding-bottom: 1.5rem;
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
     }
+
+    .header-inner {
+      display: flex;
+      align-items: safe center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-block: 0.95rem;
+    }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.9rem;
+      min-inline-size: 0;
     }
+
     .brand-badge {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
+      inline-size: 48px;
+      block-size: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
       background: linear-gradient(135deg, #1E293B 0%, #0B1120 100%);
       border: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.65rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--accent);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     }
-    header h1 {
-      font-size: 1.9rem;
+
+    .site-header h1 {
+      font-size: 1.5rem;
       font-weight: 700;
+      line-height: 1.2;
       color: var(--text-main);
       letter-spacing: -0.02em;
     }
-    header p {
+
+    .site-header .brand-tagline {
       color: var(--accent);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 500;
     }
+
     .header-links {
-      display: flex;
-      gap: 0.75rem;
-    }
-    .hero {
-      background: linear-gradient(180deg, #1E293B 0%, #152033 100%);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 2.25rem 2rem;
-      margin-bottom: 2.25rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-    .hero h2 {
-      font-size: 1.65rem;
-      font-weight: 700;
-      margin-bottom: 0.65rem;
-      color: var(--text-main);
-      letter-spacing: -0.01em;
-    }
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 760px;
-    }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      margin-bottom: 2.5rem;
-    }
-    .project-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.85rem;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .project-card:hover {
-      border-color: var(--accent);
-    }
-    .project-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-    .project-title {
       display: flex;
       align-items: center;
       gap: 0.75rem;
     }
+
+    /* Main Content Wrapper */
+    .page-main {
+      padding-block: 2rem 4.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-bg-elevated) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-block-end: 2rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero h2 {
+      font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-block-end: 0.65rem;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 780px;
+      margin-block-end: 1.25rem;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .quick-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background-color: var(--code-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .quick-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: #132036;
+    }
+
+    /* Projects List */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      container: project-card / inline-size;
+      background: linear-gradient(180deg, var(--card-bg) 0%, #192436 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.14);
+    }
+
+    .project-card-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @container project-card (inline-size >= 760px) {
+      .project-card-inner {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 1.75rem;
+        align-items: center;
+      }
+    }
+
+    .project-body {
+      min-inline-size: 0;
+    }
+
+    .project-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-block-end: 0.65rem;
+    }
+
+    .project-icon {
+      display: block;
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      object-fit: contain;
+      background-color: var(--code-bg);
+      border: 1px solid var(--border-color);
+    }
+
     .project-title h3 {
       font-size: 1.45rem;
       font-weight: 700;
+      line-height: 1.2;
       color: var(--text-main);
     }
+
     .project-title h3 a {
       color: inherit;
       text-decoration: none;
     }
+
     .project-title h3 a:hover {
       color: var(--accent);
     }
+
     .subtitle {
       color: var(--accent);
       font-size: 0.95rem;
       font-weight: 600;
-      margin-bottom: 0.75rem;
+      margin-block-end: 0.7rem;
     }
+
     .description {
       color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: 1.15rem;
+      font-size: 0.96rem;
+      margin-block-end: 1.1rem;
     }
+
     .badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.35rem;
+      flex-wrap: balance;
+      gap: 0.45rem;
+      margin-block-end: 1.25rem;
     }
+
     .badge {
       display: inline-block;
       background: var(--badge-bg);
       color: var(--badge-text);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       padding: 0.22rem 0.65rem;
       border-radius: 999px;
       border: 1px solid rgba(56, 189, 248, 0.28);
     }
+
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      flex-wrap: balance;
+      gap: 0.65rem;
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -181,206 +336,677 @@
       background-color: var(--accent);
       color: #0F172A;
       font-weight: 700;
-      padding: 0.55rem 1.1rem;
+      padding: 0.52rem 1.05rem;
       border-radius: 7px;
       text-decoration: none;
-      font-size: 0.92rem;
-      transition: background-color 0.15s ease;
+      font-size: 0.9rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
+
     .btn:hover {
       background-color: var(--accent-hover);
       color: var(--text-main);
     }
+
     .btn-secondary {
       background-color: var(--code-bg);
       color: var(--text-main);
       border: 1px solid var(--border-color);
     }
+
     .btn-secondary:hover {
       background-color: #152238;
       border-color: var(--accent);
     }
+
+    /* Project Media Preview */
+    .project-media {
+      min-inline-size: 0;
+    }
+
+    .media-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .media-zoom-btn {
+      position: relative;
+      display: block;
+      inline-size: 100%;
+      padding: 0;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: clip;
+      background-color: var(--code-bg);
+      cursor: zoom-in;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .media-zoom-btn:hover,
+    .media-zoom-btn:focus-visible {
+      border-color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .media-zoom-btn:hover {
+        transform: translateY(-1px);
+      }
+    }
+
+    .project-screenshot {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      background-color: var(--code-bg);
+    }
+
+    .media-zoom-badge {
+      position: absolute;
+      inset-block-end: 0.55rem;
+      inset-inline-end: 0.55rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(11, 17, 32, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+
+    .media-zoom-btn:hover .media-zoom-badge,
+    .media-zoom-btn:focus-visible .media-zoom-badge {
+      opacity: 1;
+    }
+
+    .media-card figcaption {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      line-height: 1.4;
+      padding-inline: 0.15rem;
+    }
+
+    /* Native Lightbox Dialog */
+    dialog.lightbox-dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-bright);
+      border-radius: 12px;
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      max-width: min(94dvw, 1340px);
+      max-height: 92dvh;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.22s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    dialog.lightbox-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.lightbox-dialog::backdrop {
+      background-color: rgba(11, 17, 32, 0);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+      transition-property: background-color, display, overlay;
+      transition-duration: 0.22s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.lightbox-dialog {
+        transform: translateY(10px) scale(0.97);
+      }
+    }
+
+    dialog.lightbox-dialog:is([open]):where(:not([data-closing])) {
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(0) scale(1);
+
+        @starting-style {
+          transform: translateY(10px) scale(0.97);
+        }
+      }
+
+      &::backdrop {
+        background-color: rgba(11, 17, 32, 0.86);
+
+        @starting-style {
+          background-color: rgba(11, 17, 32, 0);
+        }
+      }
+    }
+
+    .lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      background-color: #131D31;
+    }
+
+    .lightbox-caption {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .lightbox-close {
+      border: 1px solid var(--border-color);
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 7px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: #273549;
+    }
+
+    .lightbox-body {
+      padding: 0.75rem;
+      background-color: var(--code-bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox-img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(92dvh - 5.5rem);
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    /* Footer */
     footer {
       text-align: center;
       color: var(--text-muted);
       font-size: 0.88rem;
-      margin-top: 3rem;
-      padding-top: 1.5rem;
+      margin-block-start: 3rem;
+      padding-block-start: 1.5rem;
       border-top: 1px solid var(--border-color);
     }
+
     footer a {
       color: var(--accent);
       text-decoration: none;
     }
+
     footer a:hover {
       text-decoration: underline;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      dialog.lightbox-dialog,
+      dialog.lightbox-dialog::backdrop {
+        transition-duration: 0.1s;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding-inline: 1rem;
+      }
+
+      .hero,
+      .project-card {
+        padding: 1.25rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <a class="skip-link visually-hidden" href="#projects">Skip to projects</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
       <div class="brand">
-        <div class="brand-badge">#</div>
+        <div class="brand-badge" aria-hidden="true">#</div>
         <div>
           <h1>mrpoundsign</h1>
-          <p>Open-Source Creator &amp; Livestreaming Software</p>
+          <p class="brand-tagline">Open-Source Creator &amp; Livestreaming Software</p>
         </div>
       </div>
       <div class="header-links">
         <a href="https://github.com/mrpoundsign" class="btn btn-secondary">GitHub Profile</a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <div class="hero">
-      <h2>Local-First Tools for Streamers, VTubers &amp; Vector Artists</h2>
+  <div class="container page-main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <h2 id="hero-heading">Local-First Tools for Streamers, VTubers &amp; Vector Artists</h2>
       <p>
         Fast, privacy-respecting desktop applications built with Go, Fyne, and GPU acceleration.
-        Everything runs locally on your machine—zero cloud subscriptions, zero telemetry, and full control over your creative pipeline.
+        Everything runs locally on your machine&mdash;zero cloud subscriptions, zero telemetry, and full control over your creative pipeline.
       </p>
-    </div>
+      <nav aria-label="Jump to project">
+        <ul class="quick-nav">
+          <li><a href="#towncrier">TownCrier</a></li>
+          <li><a href="#poundcontrol">PoundControl</a></li>
+          <li><a href="#hearsay">Hearsay</a></li>
+          <li><a href="#svgtuber">SVGTuber</a></li>
+          <li><a href="#inkanim">InkAnim</a></li>
+        </ul>
+      </nav>
+    </section>
 
-    <div class="projects-grid">
+    <main id="projects" class="projects-grid">
       <!-- TownCrier -->
-      <section class="project-card" id="towncrier">
-        <div class="project-header">
-          <div class="project-title">
-            <h3><a href="https://mrpoundsign.com/TownCrier/">TownCrier</a></h3>
+      <section class="project-card" id="towncrier" aria-labelledby="title-towncrier">
+        <div class="project-card-inner">
+          <div class="project-body">
+            <div class="project-header">
+              <img src="/TownCrier/icon.png" alt="" class="project-icon" width="40" height="40" fetchpriority="high">
+              <div class="project-title">
+                <h3 id="title-towncrier"><a href="/TownCrier/">TownCrier</a></h3>
+              </div>
+            </div>
+            <div class="subtitle">Local Neural TTS, Stream Automation Bot, Whisper CC &amp; Voice Control for OBS</div>
+            <p class="description">
+              Local-first broadcast suite for Twitch, YouTube, Kick, and TikTok. Combines 100% free local neural Text-to-Speech (Supertonic &amp; Kokoro-82M) and unified multi-platform chat with a full stream automation bot (actions, triggers, variables, queues, and plugins), offline Whisper live closed captions and hands-free voice commands, and direct OBS Studio WebSocket v5 controls.
+            </p>
+            <div class="badges">
+              <span class="badge">Local Neural TTS</span>
+              <span class="badge">Bot &amp; Stream Automations</span>
+              <span class="badge">Whisper CC &amp; Voice Commands</span>
+              <span class="badge">OBS Studio Controls</span>
+              <span class="badge">Twitch / YouTube / Kick / TikTok</span>
+              <span class="badge">AGPL-3.0</span>
+            </div>
+            <div class="actions">
+              <a href="/TownCrier/" class="btn">Project Website</a>
+              <a href="/TownCrier/automation.html" class="btn btn-secondary">Voice &amp; OBS Automation</a>
+              <a href="https://github.com/mrpoundsign/TownCrier/releases/latest" class="btn btn-secondary">Download</a>
+              <a href="https://github.com/mrpoundsign/TownCrier" class="btn btn-secondary">GitHub Repo</a>
+              <a href="/TownCrier/privacy.html" class="btn btn-secondary">Privacy Policy</a>
+              <a href="/TownCrier/terms.html" class="btn btn-secondary">Terms of Service</a>
+            </div>
           </div>
-        </div>
-        <div class="subtitle">Open-Source Neural TTS &amp; Multi-Platform Live Chat Aggregator</div>
-        <p class="description">
-          Reads livestream chat messages and stream events aloud from Twitch, YouTube, Kick, and TikTok using 100% free, local neural Text-to-Speech (Supertonic &amp; Kokoro-82M on DirectML GPU / CPU) routed directly to a dedicated WASAPI audio device for OBS Studio.
-        </p>
-        <div class="badges">
-          <span class="badge">Local Neural TTS</span>
-          <span class="badge">Twitch / YouTube / Kick / TikTok</span>
-          <span class="badge">WASAPI Audio Routing</span>
-          <span class="badge">AGPL-3.0</span>
-        </div>
-        <div class="actions">
-          <a href="https://mrpoundsign.com/TownCrier/" class="btn">Project Website</a>
-          <a href="https://github.com/mrpoundsign/TownCrier/releases/latest" class="btn btn-secondary">Download</a>
-          <a href="https://github.com/mrpoundsign/TownCrier" class="btn btn-secondary">GitHub Repo</a>
-          <a href="https://mrpoundsign.com/TownCrier/privacy.html" class="btn btn-secondary">Privacy Policy</a>
-          <a href="https://mrpoundsign.com/TownCrier/terms.html" class="btn btn-secondary">Terms of Service</a>
-        </div>
-      </section>
-
-      <!-- Hearsay -->
-      <section class="project-card" id="hearsay">
-        <div class="project-header">
-          <div class="project-title">
-            <h3><a href="https://mrpoundsign.com/Hearsay/">Hearsay</a></h3>
+          <div class="project-media">
+            <figure class="media-card">
+              <button type="button" class="media-zoom-btn" aria-label="Enlarge TownCrier screenshot">
+                <img
+                  src="/TownCrier/screenshots/dashboard.png"
+                  alt="TownCrier Dashboard showing active neural TTS speech output, playback queue controls, and multi-platform live activity feed"
+                  class="project-screenshot"
+                  width="1280"
+                  height="880"
+                  fetchpriority="high">
+                <span class="media-zoom-badge" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption>TownCrier Dashboard &mdash; live speech queue, voice routing, and unified chat feed.</figcaption>
+            </figure>
           </div>
-        </div>
-        <div class="subtitle">Multi-Stream Live Chat Reader &amp; Spatial Audio Mixer for Viewers</div>
-        <p class="description">
-          Zero-login desktop radio deck for livestream viewers, co-stream fans, and low-vision listeners. Tune into multiple Twitch, YouTube, Kick, and TikTok streams simultaneously with Left/Right stereo panning, Smart Gender Voice Matching, priority @mention chimes, and 100% local neural TTS.
-        </p>
-        <div class="badges">
-          <span class="badge">Zero-Login Viewer TTS</span>
-          <span class="badge">Stereo Spatial Mixer</span>
-          <span class="badge">Smart Gender Voices</span>
-          <span class="badge">Twitch / YouTube / Kick / TikTok</span>
-          <span class="badge">AGPL-3.0</span>
-        </div>
-        <div class="actions">
-          <a href="https://mrpoundsign.com/Hearsay/" class="btn">Project Website</a>
-          <a href="https://github.com/mrpoundsign/Hearsay/releases/latest" class="btn btn-secondary">Download</a>
-          <a href="https://github.com/mrpoundsign/Hearsay" class="btn btn-secondary">GitHub Repo</a>
-          <a href="https://mrpoundsign.com/Hearsay/privacy.html" class="btn btn-secondary">Privacy Policy</a>
-          <a href="https://mrpoundsign.com/Hearsay/terms.html" class="btn btn-secondary">Terms of Service</a>
         </div>
       </section>
 
       <!-- PoundControl -->
-      <section class="project-card" id="poundcontrol">
-        <div class="project-header">
-          <div class="project-title">
-            <h3><a href="https://mrpoundsign.com/PoundControl/">PoundControl</a></h3>
+      <section class="project-card" id="poundcontrol" aria-labelledby="title-poundcontrol">
+        <div class="project-card-inner">
+          <div class="project-body">
+            <div class="project-header">
+              <img src="/PoundControl/icon.png" alt="" class="project-icon" width="40" height="40" loading="lazy">
+              <div class="project-title">
+                <h3 id="title-poundcontrol"><a href="/PoundControl/">PoundControl</a></h3>
+              </div>
+            </div>
+            <div class="subtitle">Cross-Platform Macro Deck, OBS Controller &amp; Extensible Plugin Studio</div>
+            <p class="description">
+              Open-source, local-first macro &amp; stream deck for Windows, Linux, and macOS. Pairs a clickable Virtual Desktop Deck and LAN Web / Mobile touch deck with native Android &amp; Wear OS watch companion apps, built-in OBS Studio &amp; multi-format Soundboard plugins, Elgato .sdPlugin compatibility, and sandboxed WebAssembly (wazero) plugins.
+            </p>
+            <div class="badges">
+              <span class="badge">Desktop &amp; LAN Touch Deck</span>
+              <span class="badge">Android &amp; Wear OS Apps</span>
+              <span class="badge">OBS &amp; Soundboard</span>
+              <span class="badge">.sdPlugin &amp; Wasm Plugins</span>
+              <span class="badge">AGPL-3.0</span>
+            </div>
+            <div class="actions">
+              <a href="/PoundControl/" class="btn">Website &amp; Docs</a>
+              <a href="/PoundControl/install.html" class="btn btn-secondary">Download &amp; Install</a>
+              <a href="/PoundControl/wasm-abi.html" class="btn btn-secondary">Wasm Plugin ABI</a>
+              <a href="https://github.com/mrpoundsign/PoundControl" class="btn btn-secondary">GitHub Repo</a>
+            </div>
+          </div>
+          <div class="project-media">
+            <figure class="media-card">
+              <button type="button" class="media-zoom-btn" aria-label="Enlarge PoundControl screenshot">
+                <img
+                  src="/PoundControl/screenshots/studio-deck.png"
+                  alt="PoundControl Desktop Studio showing the Action Catalog, 5x3 Virtual Deck with 4 encoder dials, live OBS badge, and Action Inspector"
+                  class="project-screenshot"
+                  width="1280"
+                  height="860"
+                  loading="lazy">
+                <span class="media-zoom-badge" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption>PoundControl Studio &mdash; 5&times;3 virtual deck, encoder dials, action catalog, and inspector.</figcaption>
+            </figure>
           </div>
         </div>
-        <div class="subtitle">Cross-Platform Macro Deck, OBS Controller &amp; Extensible Plugin Studio</div>
-        <p class="description">
-          Open-source, local-first macro &amp; stream deck for Windows, Linux, and macOS. Pairs a clickable Virtual Desktop Deck and LAN Web / Mobile touch deck with native Android &amp; Wear OS watch companion apps, built-in OBS Studio &amp; multi-format Soundboard plugins, Elgato .sdPlugin compatibility, and sandboxed WebAssembly (wazero) plugins.
-        </p>
-        <div class="badges">
-          <span class="badge">Desktop &amp; LAN Touch Deck</span>
-          <span class="badge">Android &amp; Wear OS Apps</span>
-          <span class="badge">OBS &amp; Soundboard</span>
-          <span class="badge">.sdPlugin &amp; Wasm Plugins</span>
-          <span class="badge">AGPL-3.0</span>
-        </div>
-        <div class="actions">
-          <a href="https://mrpoundsign.com/PoundControl/" class="btn">Website &amp; Docs</a>
-          <a href="https://mrpoundsign.com/PoundControl/install.html" class="btn btn-secondary">Download &amp; Install</a>
-          <a href="https://mrpoundsign.com/PoundControl/wasm-abi.html" class="btn btn-secondary">Wasm Plugin ABI</a>
-          <a href="https://github.com/mrpoundsign/PoundControl" class="btn btn-secondary">GitHub Repo</a>
+      </section>
+
+      <!-- Hearsay -->
+      <section class="project-card" id="hearsay" aria-labelledby="title-hearsay">
+        <div class="project-card-inner">
+          <div class="project-body">
+            <div class="project-header">
+              <img src="/Hearsay/icon.png" alt="" class="project-icon" width="40" height="40" loading="lazy">
+              <div class="project-title">
+                <h3 id="title-hearsay"><a href="/Hearsay/">Hearsay</a></h3>
+              </div>
+            </div>
+            <div class="subtitle">Multi-Stream Live Chat Reader &amp; Spatial Audio Mixer for Viewers</div>
+            <p class="description">
+              Zero-login desktop radio deck for livestream viewers, co-stream fans, and low-vision listeners. Tune into multiple Twitch, YouTube, Kick, and TikTok streams simultaneously with Left/Right stereo panning, Smart Gender Voice Matching, priority @mention chimes, and 100% local neural TTS.
+            </p>
+            <div class="badges">
+              <span class="badge">Zero-Login Viewer TTS</span>
+              <span class="badge">Stereo Spatial Mixer</span>
+              <span class="badge">Smart Gender Voices</span>
+              <span class="badge">Twitch / YouTube / Kick / TikTok</span>
+              <span class="badge">AGPL-3.0</span>
+            </div>
+            <div class="actions">
+              <a href="/Hearsay/" class="btn">Project Website</a>
+              <a href="https://github.com/mrpoundsign/Hearsay/releases/latest" class="btn btn-secondary">Download</a>
+              <a href="https://github.com/mrpoundsign/Hearsay" class="btn btn-secondary">GitHub Repo</a>
+              <a href="/Hearsay/privacy.html" class="btn btn-secondary">Privacy Policy</a>
+              <a href="/Hearsay/terms.html" class="btn btn-secondary">Terms of Service</a>
+            </div>
+          </div>
+          <div class="project-media">
+            <figure class="media-card">
+              <button type="button" class="media-zoom-btn" aria-label="Enlarge Hearsay screenshot">
+                <img
+                  src="/Hearsay/screenshots/main-deck.png"
+                  alt="Hearsay Radio Deck main window showing three live Twitch, YouTube, and Kick streams with stereo panning controls, saved streamers library, and unified live chat log"
+                  class="project-screenshot"
+                  width="1280"
+                  height="800"
+                  loading="lazy">
+                <span class="media-zoom-badge" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption>Hearsay Radio Deck &mdash; multi-stream stereo panning mixer and unified live chat log.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
       <!-- SVGTuber -->
-      <section class="project-card" id="svgtuber">
-        <div class="project-header">
-          <div class="project-title">
-            <h3><a href="https://mrpoundsign.com/SVGTuber/">SVGTuber</a></h3>
+      <section class="project-card" id="svgtuber" aria-labelledby="title-svgtuber">
+        <div class="project-card-inner">
+          <div class="project-body">
+            <div class="project-header">
+              <svg class="project-icon" width="40" height="40" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="svgtuber-grad-1" x1="93.443" y1="-25.557" x2="418.557" y2="537.557" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#1e293b"/>
+                    <stop offset="1" stop-color="#090d16"/>
+                  </linearGradient>
+                  <radialGradient id="svgtuber-glow-1" cx="256" cy="256" r="190" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#06b6d4" stop-opacity="0.45"/>
+                    <stop offset="1" stop-color="#090d16" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <path d="M126 18 L386 18 C445.647 18 494 66.353 494 126 L494 386 C494 445.647 445.647 494 386 494 L126 494 C66.353 494 18 445.647 18 386 L18 126 C18 66.353 66.353 18 126 18 Z" fill="url(#svgtuber-grad-1)" stroke="#f97316" stroke-width="12" stroke-miterlimit="10"/>
+                <circle cx="256" cy="256" r="190" fill="url(#svgtuber-glow-1)"/>
+                <path d="M96 136 L148 58 M416 136 L364 58" fill="none" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M112 204 L42 184 L56 266 L148 288 Z M400 204 L470 184 L456 266 L364 288 Z" fill="#f97316" stroke="#090d16" stroke-width="10" stroke-linejoin="round"/>
+                <polygon points="96,136 416,136 256,444" fill="#090d16" stroke="#22d3ee" stroke-width="18" stroke-linejoin="round"/>
+                <polygon points="124,154 240,154 195,280 156,244" fill="#1e293b" opacity="0.5"/>
+                <circle cx="189" cy="241" r="43" fill="#06b6d4" stroke="#ecfeff" stroke-width="7" stroke-miterlimit="10"/>
+                <circle cx="189" cy="241" r="21" fill="#ffffff"/>
+                <circle cx="166" cy="216" r="10" fill="#ffffff"/>
+                <circle cx="323" cy="241" r="43" fill="#06b6d4" stroke="#ecfeff" stroke-width="7" stroke-miterlimit="10"/>
+                <circle cx="323" cy="241" r="21" fill="#ffffff"/>
+                <circle cx="300" cy="216" r="10" fill="#ffffff"/>
+                <path d="M142 182 L230 196 M370 182 L282 196" fill="none" stroke="#f97316" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="222,324 256,356 290,324" fill="none" stroke="#22d3ee" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="148" cy="58" r="22" fill="#f97316" stroke="#ffffff" stroke-width="7" stroke-miterlimit="10"/>
+                <circle cx="148" cy="58" r="9" fill="#fde047"/>
+                <circle cx="364" cy="58" r="22" fill="#f97316" stroke="#ffffff" stroke-width="7" stroke-miterlimit="10"/>
+                <circle cx="364" cy="58" r="9" fill="#fde047"/>
+                <path d="M81 113 L111 113 C115.418 113 119 116.582 119 121 L119 151 C119 155.418 115.418 159 111 159 L81 159 C76.582 159 73 155.418 73 151 L73 121 C73 116.582 76.582 113 81 113 Z" fill="#f97316" stroke="#ffffff" stroke-width="8" stroke-miterlimit="10"/>
+                <path d="M401 113 L431 113 C435.418 113 439 116.582 439 121 L439 151 C439 155.418 435.418 159 431 159 L401 159 C396.582 159 393 155.418 393 151 L393 121 C393 116.582 396.582 113 401 113 Z" fill="#f97316" stroke="#ffffff" stroke-width="8" stroke-miterlimit="10"/>
+                <path d="M241 421 L271 421 C275.418 421 279 424.582 279 429 L279 459 C279 463.418 275.418 467 271 467 L241 467 C236.582 467 233 463.418 233 459 L233 429 C233 424.582 236.582 421 241 421 Z" fill="#f97316" stroke="#ffffff" stroke-width="8" stroke-miterlimit="10"/>
+              </svg>
+              <div class="project-title">
+                <h3 id="title-svgtuber"><a href="/SVGTuber/">SVGTuber</a></h3>
+              </div>
+            </div>
+            <div class="subtitle">Real-Time Vector VTuber Engine for Inkscape &amp; OBS Studio</div>
+            <p class="description">
+              Turn any Inkscape, Vectorcraft, or Illustrator SVG drawing into an expressive, 60 FPS GPU-accelerated 2D VTuber for OBS Studio&mdash;complete with webcam face tracking, real-time audio lip-sync, spring physics, and AI auto-rigging.
+            </p>
+            <div class="badges">
+              <span class="badge">60 FPS Vector VTuber</span>
+              <span class="badge">Webcam &amp; Audio Tracking</span>
+              <span class="badge">OBS Browser Source</span>
+              <span class="badge">AI Auto-Rigging &amp; MCP</span>
+            </div>
+            <div class="actions">
+              <a href="/SVGTuber/" class="btn">Project Website</a>
+              <a href="https://github.com/mrpoundsign/SVGTuber/releases/latest" class="btn btn-secondary">Download</a>
+              <a href="https://github.com/mrpoundsign/SVGTuber" class="btn btn-secondary">GitHub Repo</a>
+            </div>
           </div>
-        </div>
-        <div class="subtitle">Real-Time Vector VTuber Engine for Inkscape &amp; OBS Studio</div>
-        <p class="description">
-          Turn any Inkscape, Vectorcraft, or Illustrator SVG drawing into an expressive, 60 FPS GPU-accelerated 2D VTuber for OBS Studio—complete with webcam face tracking, real-time audio lip-sync, spring physics, and AI auto-rigging.
-        </p>
-        <div class="badges">
-          <span class="badge">60 FPS Vector VTuber</span>
-          <span class="badge">Webcam &amp; Audio Tracking</span>
-          <span class="badge">OBS Browser Source</span>
-          <span class="badge">AI Auto-Rigging &amp; MCP</span>
-        </div>
-        <div class="actions">
-          <a href="https://mrpoundsign.com/SVGTuber/" class="btn">Project Website</a>
-          <a href="https://github.com/mrpoundsign/SVGTuber/releases/latest" class="btn btn-secondary">Download</a>
-          <a href="https://github.com/mrpoundsign/SVGTuber" class="btn btn-secondary">GitHub Repo</a>
+          <div class="project-media">
+            <figure class="media-card">
+              <button type="button" class="media-zoom-btn" aria-label="Enlarge SVGTuber screenshot">
+                <img
+                  src="/SVGTuber/images/studio_dashboard.png"
+                  alt="SVGTuber Studio Dashboard showing live MediaPipe webcam face tracking, GPU-accelerated vector avatar preview, OBS browser source URL, and sensitivity sliders"
+                  class="project-screenshot"
+                  width="822"
+                  height="1024"
+                  loading="lazy">
+                <span class="media-zoom-badge" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption>SVGTuber Web Studio &mdash; MediaPipe face mesh tracking and live vector avatar preview.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
       <!-- InkAnim -->
-      <section class="project-card" id="inkanim">
-        <div class="project-header">
-          <div class="project-title">
-            <h3><a href="https://mrpoundsign.com/InkAnim/">InkAnim</a></h3>
+      <section class="project-card" id="inkanim" aria-labelledby="title-inkanim">
+        <div class="project-card-inner">
+          <div class="project-body">
+            <div class="project-header">
+              <img src="/InkAnim/icon.png" alt="" class="project-icon" width="40" height="40" loading="lazy">
+              <div class="project-title">
+                <h3 id="title-inkanim"><a href="/InkAnim/">InkAnim</a></h3>
+              </div>
+            </div>
+            <div class="subtitle">Multi-Platform Inkscape SVG to Animated GIF Studio</div>
+            <p class="description">
+              Cross-platform native Desktop Studio and CLI that transforms Inkscape vector artwork into crisp, high-fidelity animated GIFs using timeline keyframes, canvas gizmos, non-destructive <code>.inka</code> projects, live Twitch chat-scale previews (112px, 56px, 28px), and Discord sticker optimization.
+            </p>
+            <div class="badges">
+              <span class="badge">SVG to Animated GIF</span>
+              <span class="badge">Timeline &amp; Canvas Gizmos</span>
+              <span class="badge">.inka Multi-SVG Projects</span>
+              <span class="badge">Twitch Emote Inspector</span>
+              <span class="badge">MIT License</span>
+            </div>
+            <div class="actions">
+              <a href="/InkAnim/" class="btn">Project Website</a>
+              <a href="/InkAnim/docs/" class="btn btn-secondary">Documentation</a>
+              <a href="https://github.com/mrpoundsign/InkAnim/releases/latest" class="btn btn-secondary">Download</a>
+              <a href="https://github.com/mrpoundsign/InkAnim" class="btn btn-secondary">GitHub Repo</a>
+            </div>
+          </div>
+          <div class="project-media">
+            <figure class="media-card">
+              <button type="button" class="media-zoom-btn" aria-label="Enlarge InkAnim screenshot">
+                <img
+                  src="/InkAnim/docs/img/inkanim_studio_preview.png"
+                  alt="InkAnim Desktop Studio showing vector canvas gizmos, multi-track timeline keyframes, Twitch chat-scale previews, and GIF export settings"
+                  class="project-screenshot"
+                  width="1920"
+                  height="1080"
+                  loading="lazy">
+                <span class="media-zoom-badge" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption>InkAnim Desktop Studio &mdash; spline gizmos, timeline tracks, and Twitch chat-scale preview.</figcaption>
+            </figure>
           </div>
         </div>
-        <div class="subtitle">Multi-Platform Inkscape SVG to Animated GIF Studio</div>
-        <p class="description">
-          Cross-platform desktop studio, Inkscape extension, CLI, and client-side WebAssembly demo that transforms vector artwork into crisp, high-fidelity animated GIFs with live Twitch chat-scale emulation (112px, 56px, 28px) and Discord sticker optimization.
-        </p>
-        <div class="badges">
-          <span class="badge">SVG to Animated GIF</span>
-          <span class="badge">Inkscape Extension</span>
-          <span class="badge">WebAssembly Browser Demo</span>
-          <span class="badge">Twitch Emote Inspector</span>
-          <span class="badge">MIT License</span>
-        </div>
-        <div class="actions">
-          <a href="https://mrpoundsign.com/InkAnim/" class="btn">Project Website</a>
-          <a href="https://mrpoundsign.com/InkAnim/demo/" class="btn btn-secondary">Try Web Demo</a>
-          <a href="https://github.com/mrpoundsign/InkAnim/releases/latest" class="btn btn-secondary">Download</a>
-          <a href="https://github.com/mrpoundsign/InkAnim" class="btn btn-secondary">GitHub Repo</a>
-        </div>
       </section>
-    </div>
+    </main>
 
     <footer>
       <p>
         &copy; 2026 <a href="https://github.com/mrpoundsign">mrpoundsign</a> &middot;
-        <a href="https://mrpoundsign.com/TownCrier/">TownCrier</a> &middot;
-        <a href="https://mrpoundsign.com/Hearsay/">Hearsay</a> &middot;
-        <a href="https://mrpoundsign.com/PoundControl/">PoundControl</a> &middot;
-        <a href="https://mrpoundsign.com/SVGTuber/">SVGTuber</a> &middot;
-        <a href="https://mrpoundsign.com/InkAnim/">InkAnim</a>
+        <a href="/TownCrier/">TownCrier</a> &middot;
+        <a href="/PoundControl/">PoundControl</a> &middot;
+        <a href="/Hearsay/">Hearsay</a> &middot;
+        <a href="/SVGTuber/">SVGTuber</a> &middot;
+        <a href="/InkAnim/">InkAnim</a>
       </p>
     </footer>
   </div>
+
+  <dialog id="screenshot-lightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-header">
+      <h1 id="lightbox-caption" class="lightbox-caption">Screenshot preview</h1>
+      <button type="button" class="lightbox-close" autofocus>Close (Esc)</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" fetchpriority="low">
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const dialog = document.getElementById('screenshot-lightbox');
+      const fullImg = document.getElementById('lightbox-img');
+      const caption = document.getElementById('lightbox-caption');
+      const closeBtn = dialog ? dialog.querySelector('.lightbox-close') : null;
+      const zoomButtons = document.querySelectorAll('.media-zoom-btn');
+
+      if (!dialog || !fullImg || !caption || !closeBtn || zoomButtons.length === 0) return;
+
+      let supportsDisplayTransition;
+      const canTransitionDisplay = () => {
+        if (supportsDisplayTransition !== undefined) {
+          return supportsDisplayTransition;
+        }
+        if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+          supportsDisplayTransition = false;
+          return false;
+        }
+        const probe = document.createElement('div');
+        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+        probe.remove();
+        return supportsDisplayTransition;
+      };
+
+      const supportsTopLayerExit = () =>
+        Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+
+      const closeTopLayer = async (targetDialog) => {
+        if (!targetDialog.open) return;
+        if (!supportsTopLayerExit()) {
+          targetDialog.setAttribute('data-closing', '');
+          const animations = targetDialog.getAnimations({ subtree: true });
+          if (animations.length > 0) {
+            await Promise.race([
+              Promise.allSettled(animations.map((a) => a.finished)),
+              new Promise((resolve) => setTimeout(resolve, 2000)),
+            ]);
+          }
+          if (!targetDialog.hasAttribute('data-closing')) return;
+          targetDialog.removeAttribute('data-closing');
+        }
+        targetDialog.close();
+      };
+
+      closeBtn.addEventListener('click', () => {
+        closeTopLayer(dialog);
+      });
+
+      dialog.addEventListener('cancel', (event) => {
+        if (!supportsTopLayerExit()) {
+          event.preventDefault();
+          closeTopLayer(dialog);
+        }
+      });
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = outside(e);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && outside(e)) {
+            closeTopLayer(dialog);
+          }
+          pressedOutside = false;
+        });
+      }
+
+      for (const btn of zoomButtons) {
+        btn.addEventListener('click', () => {
+          const img = btn.querySelector('img');
+          if (!img) return;
+          const figure = btn.closest('figure');
+          const figcaption = figure ? figure.querySelector('figcaption') : null;
+          dialog.removeAttribute('data-closing');
+          fullImg.src = img.currentSrc || img.src;
+          fullImg.alt = img.alt || '';
+          caption.textContent = figcaption ? figcaption.textContent.trim() : (img.alt || 'Screenshot preview');
+          dialog.showModal();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
