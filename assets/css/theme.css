@@ -305,6 +305,282 @@
     gap: 0.55rem;
   }
 
+  .nav-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-block-size: 44px;
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-deep);
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .nav-menu-btn:hover {
+    border-color: var(--crimson-bright);
+    background-color: var(--surface-cmd);
+    color: var(--amber);
+  }
+
+  /* Mobile Swipeable Navigation Drawer */
+  .nav-drawer {
+    --drawer-width: min(20rem, 82dvw, 100dvw - 24px);
+    --drawer-backdrop: 0;
+
+    inset: 0;
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+    color: var(--text-main);
+  }
+
+  .nav-drawer::backdrop {
+    background: #090506;
+    opacity: calc(var(--drawer-backdrop) * 0.78);
+  }
+
+  .nav-drawer-scroller {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--drawer-width) 100%;
+    overflow-x: scroll;
+    overscroll-behavior: none;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-drawer-scroller {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .nav-drawer-scroller::after {
+    content: "";
+    scroll-snap-align: end;
+    scroll-initial-target: nearest;
+  }
+
+  .nav-drawer-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    block-size: 100svh;
+    padding: 1rem 1.15rem 1.5rem;
+    background: linear-gradient(180deg var(--in-oklab), var(--surface-card-alt) 0%, var(--bg-bottom) 100%);
+    border-inline-end: 1px solid var(--border-crimson);
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.72);
+    overflow-y: auto;
+    scroll-snap-align: start;
+    scrollbar-width: none;
+  }
+
+  .nav-drawer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block-end: 0.85rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .nav-drawer-top .brand-badge {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+
+  .nav-drawer-top .brand-name {
+    font-size: 1.12rem;
+  }
+
+  .nav-drawer-top .brand-tagline {
+    font-size: 0.74rem;
+  }
+
+  .nav-drawer-close {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-deep);
+    color: var(--text-main);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .nav-drawer-close:hover {
+    border-color: var(--crimson-bright);
+    background-color: var(--surface-cmd);
+    color: var(--amber);
+  }
+
+  .nav-drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .nav-drawer-links a {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-body);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .nav-drawer-links a:hover,
+  .nav-drawer-links a[aria-current="page"] {
+    color: var(--amber);
+    background-color: var(--surface-cmd);
+    border-color: var(--border-pill);
+  }
+
+  .nav-drawer-actions {
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .nav-drawer-actions .btn {
+    inline-size: 100%;
+    min-block-size: 44px;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .nav-drawer {
+      timeline-scope: --nav-drawer-fade;
+      animation: fade-nav-drawer-backdrop linear both;
+      animation-timeline: --nav-drawer-fade;
+    }
+
+    .nav-drawer-scroller {
+      scroll-timeline: --nav-drawer-fade x;
+    }
+
+    @property --drawer-backdrop {
+      syntax: "<number>";
+      inherits: true;
+      initial-value: 0;
+    }
+
+    @keyframes fade-nav-drawer-backdrop {
+      0% {
+        --drawer-backdrop: 1;
+      }
+      100% {
+        --drawer-backdrop: 0;
+      }
+    }
+  }
+
+  @media (max-width: 959px) {
+    html {
+      container-type: scroll-state;
+      scroll-padding-top: 4.5rem;
+    }
+
+    .site-header {
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.2s ease-out;
+      }
+    }
+
+    @container scroll-state((scrolled: bottom) and (scrollable: top)) {
+      .site-header:not(:focus-within) {
+        transform: translateY(-100%);
+      }
+    }
+
+    .site-header.is-hidden:not(:focus-within) {
+      transform: translateY(-100%);
+    }
+
+    .header-inner {
+      flex-wrap: nowrap;
+      gap: 0.55rem;
+      padding-block: 0.5rem;
+    }
+
+    .site-header .brand {
+      gap: 0.6rem;
+      flex: 1 1 auto;
+    }
+
+    .site-header .brand-badge {
+      inline-size: 38px;
+      block-size: 38px;
+      border-radius: 9px;
+      padding: 0.18rem;
+    }
+
+    .site-header .brand-name {
+      font-size: 1.08rem;
+    }
+
+    .site-header .brand-tagline,
+    .site-header .primary-nav,
+    .site-header .header-github-btn {
+      display: none;
+    }
+
+    .site-header .header-links {
+      flex-wrap: nowrap;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .site-header .header-twitch-btn {
+      min-block-size: 40px;
+      padding: 0.35rem 0.72rem;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .nav-menu-btn {
+      display: inline-flex;
+      min-block-size: 40px;
+      padding: 0.35rem 0.72rem;
+      font-size: 0.82rem;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .site-header .nav-menu-label {
+      display: none;
+    }
+
+    .nav-menu-btn {
+      min-inline-size: 40px;
+      padding-inline: 0.55rem;
+    }
+  }
+
   /* Buttons & Pills */
   .btn {
     display: inline-flex;
@@ -776,6 +1052,9 @@
   .pill,
   .btn,
   .brand-badge,
+  .nav-menu-btn,
+  .nav-drawer-sheet,
+  .nav-drawer-close,
   dialog.lightbox-dialog {
     background-image: none;
     border: 1px solid CanvasText;
