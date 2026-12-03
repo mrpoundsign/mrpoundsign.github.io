@@ -18,40 +18,42 @@
   {{- end -}}
   {{- $summary := .Params.summary | default (.Summary | plainify) -}}
 
-<article class="surface-card post-card">
-  {{- if .Params.cover -}}
-    {{- with .Resources.GetMatch .Params.cover -}}
-      <img
-        src="{{ .RelPermalink }}"
-        alt="{{ $page.Params.cover_alt | default $page.Title }}"
-        width="{{ .Width }}"
-        height="{{ .Height }}"
-        loading="lazy">
+<article class="surface-card post-card" data-post-type="{{ $postType }}">
+  <div class="post-card-inner">
+    {{- if .Params.cover -}}
+      {{- with .Resources.GetMatch .Params.cover -}}
+        <img
+          src="{{ .RelPermalink }}"
+          alt="{{ $page.Params.cover_alt | default $page.Title }}"
+          width="{{ .Width }}"
+          height="{{ .Height }}"
+          loading="lazy">
+      {{- end -}}
     {{- end -}}
-  {{- end -}}
 
-  <header>
-    <span class="eyebrow">{{ $typeLabel }}{{ with .Params.period }} // {{ . }}{{ end }}</span>
-    {{ printf "<%s><a class=\"card-link\" href=%q>%s</a></%s>" $headingTag .RelPermalink (.Title | htmlEscape) $headingTag | safeHTML }}
-    <div class="post-card-meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-      <span aria-hidden="true">&middot;</span>
-      <span>{{ .ReadingTime }} min read</span>
-    </div>
-  </header>
+    <header>
+      <span class="eyebrow">{{ $typeLabel }}{{ with .Params.period }} // {{ . }}{{ end }}</span>
+      {{ printf "<%s><a class=\"card-link\" href=%q>%s</a></%s>" $headingTag .RelPermalink (.Title | htmlEscape) $headingTag | safeHTML }}
+      <div class="post-card-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        <span aria-hidden="true">&middot;</span>
+        <span>{{ .ReadingTime }} min read</span>
+      </div>
+    </header>
 
-  {{- if $summary }}
-  <p>{{ $summary }}</p>
-  {{- end }}
+    {{- if $summary }}
+    <p>{{ $summary }}</p>
+    {{- end }}
 
-  {{- with .GetTerms "projects" }}
-  <footer>
-    <ul class="pill-list" aria-label="Projects">
-      {{- range . }}
-      <li><a class="pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
-      {{- end }}
-    </ul>
-  </footer>
-  {{- end }}
+    {{- with .GetTerms "projects" }}
+    <footer>
+      <ul class="pill-list" aria-label="Projects">
+        {{- range . }}
+        <li><a class="pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+      </ul>
+    </footer>
+    {{- end }}
+  </div>
 </article>
 {{- end -}}

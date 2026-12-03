@@ -3,6 +3,28 @@
   const drawer = document.getElementById('nav-drawer');
   const openBtn = document.getElementById('nav-drawer-open');
   const closeBtn = document.getElementById('nav-drawer-close');
+  const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const scrollToHash = (hash) => {
+    if (!hash || hash === '#') return false;
+    const id = hash.slice(1);
+    const target = id === 'top' ? document.body : document.getElementById(id);
+    if (!target) return false;
+    target.scrollIntoView({
+      behavior: reducedMotionMq.matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
+    if (window.location.hash !== hash) {
+      try {
+        history.pushState(null, '', hash);
+      } catch {
+        // Ignore history restrictions
+      }
+    }
+    return true;
+  };
+
+  let closeDrawerAndWait = () => Promise.resolve();
 
   if (drawer && openBtn && closeBtn) {
     const scroller = drawer.querySelector('.nav-drawer-scroller');
@@ -10,16 +32,27 @@
 
     if (scroller && sheet) {
       let closingPending = false;
+      let closeResolvers = [];
+
+      const flushCloseResolvers = () => {
+        const list = closeResolvers;
+        closeResolvers = [];
+        for (const fn of list) fn();
+      };
 
       const onDrawerOpened = () => {
         openBtn.setAttribute('aria-expanded', 'true');
       };
 
       const onDrawerClosed = () => {
-        if (!drawer.open) return;
+        if (!drawer.open) {
+          flushCloseResolvers();
+          return;
+        }
         closingPending = false;
         drawer.close();
         openBtn.setAttribute('aria-expanded', 'false');
+        flushCloseResolvers();
       };
 
       const openDrawer = async () => {
@@ -39,6 +72,19 @@
         if (!drawer.open || closingPending) return;
         closingPending = true;
         scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+      };
+
+      closeDrawerAndWait = () => {
+        if (!drawer.open) return Promise.resolve();
+        return new Promise((resolve) => {
+          closeResolvers.push(resolve);
+          if (reducedMotionMq.matches) {
+            onDrawerClosed();
+            return;
+          }
+          closeDrawer();
+          setTimeout(onDrawerClosed, 320);
+        });
       };
 
       const visibleThreshold = 1 / Math.max(window.innerWidth, 320);
@@ -68,7 +114,15 @@
       });
 
       for (const link of sheet.querySelectorAll('a')) {
-        link.addEventListener('click', () => {
+        link.addEventListener('click', async (event) => {
+          const href = link.getAttribute('href') || '';
+          const hashMatch = href.startsWith('#') ? href : href.startsWith('/#') && window.location.pathname === '/' ? href.slice(1) : '';
+          if (hashMatch) {
+            event.preventDefault();
+            await closeDrawerAndWait();
+            scrollToHash(hashMatch);
+            return;
+          }
           onDrawerClosed();
         });
       }
@@ -90,6 +144,44 @@
           onDrawerClosed();
         }
       });
+    }
+  }
+
+  for (const link of document.querySelectorAll('.primary-nav a[href^="#"], .quick-nav a[href^="#"], .brand[href^="#"]')) {
+    link.addEventListener('click', (event) => {
+      const href = link.getAttribute('href') || '';
+      if (scrollToHash(href)) {
+        event.preventDefault();
+      }
+    });
+  }
+
+  if (window.location.pathname === '/') {
+    const sections = ['about', 'maker', 'stream', 'software', 'blog']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const navLinks = document.querySelectorAll('.primary-nav a[href^="#"], .nav-drawer-links a[href^="#"]');
+
+    if (sections.length > 0 && navLinks.length > 0) {
+      const setActive = (id) => {
+        const targetHref = `#${id}`;
+        for (const a of navLinks) {
+          a.classList.toggle('is-active', a.getAttribute('href') === targetHref);
+        }
+      };
+
+      const spy = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+              break;
+            }
+          }
+        },
+        { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+      );
+      for (const s of sections) spy.observe(s);
     }
   }
 

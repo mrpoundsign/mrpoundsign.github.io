@@ -18,8 +18,8 @@
   --surface-pill: #281417;
   --surface-cmd: #2a1215;
 
-  --border-subtle: #3d2327;
-  --border-pill: #6e1c21;
+  --border-subtle: #44272c;
+  --border-pill: #7d272e;
   --border-crimson: #9a0000;
   --border-bright: #d62828;
 
@@ -28,19 +28,27 @@
   --crimson-bright: #d62828;
   --crimson-live: #ff4d4d;
   --amber: #f0ad4e;
+  --amber-surface: #271a0d;
+  --amber-border: #78501d;
   --coral-link: #ff8080;
 
+  --accent-teal: #5eead4;
+  --accent-teal-bright: #2dd4bf;
+  --accent-teal-surface: #0f2728;
+  --accent-teal-border: #1e5759;
+
   --twitch-purple: #9146ff;
-  --twitch-purple-bright: #a970ff;
+  --twitch-purple-bright: #b78aff;
   --twitch-purple-deep: #5c16c5;
   --twitch-purple-hover: #772ce8;
   --twitch-purple-surface: #221038;
+  --twitch-purple-border: #6f3cd1;
 
   --text-main: #f6f7f9;
-  --text-body: #d8d4d6;
-  --text-subtitle: #c9bdc0;
-  --text-muted: #a39599;
-  --text-pill: #f2e9eb;
+  --text-body: #e6e1e4;
+  --text-subtitle: #cfc3c6;
+  --text-muted: #c8bdc1;
+  --text-pill: #f7eff1;
 
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: "Cascadia Code", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -112,6 +120,33 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  @keyframes page-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes page-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  ::view-transition-old(root) {
+    animation: 160ms ease-in both page-fade-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 220ms ease-out both page-fade-in;
+  }
+}
+
 @layer base {
   html {
     background-color: var(--bg-top);
@@ -119,7 +154,7 @@
     font-family: var(--font-sans);
     line-height: 1.55;
     scroll-behavior: smooth;
-    scroll-padding-top: 5.75rem;
+    scroll-padding-top: 5.25rem;
   }
 
   body {
@@ -194,9 +229,11 @@
     position: sticky;
     inset-block-start: 0;
     z-index: 40;
-    background-color: rgba(20, 11, 12, 0.9);
+    view-transition-name: site-header;
+    background-color: rgba(20, 11, 12, 0.92);
     backdrop-filter: blur(12px);
     border-block-end: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
   }
 
   .header-inner {
@@ -289,12 +326,14 @@
   }
 
   .primary-nav a:hover,
-  .primary-nav a[aria-current="page"] {
+  .primary-nav a[aria-current="page"],
+  .primary-nav a.is-active {
     color: var(--amber);
-    background-color: rgba(42, 18, 21, 0.7);
+    background-color: rgba(42, 18, 21, 0.78);
   }
 
-  .primary-nav a[aria-current="page"] {
+  .primary-nav a[aria-current="page"],
+  .primary-nav a.is-active {
     box-shadow: inset 0 -2px 0 var(--crimson-bright);
   }
 
@@ -349,7 +388,8 @@
 
   .nav-drawer::backdrop {
     background: #090506;
-    opacity: calc(var(--drawer-backdrop) * 0.78);
+    opacity: calc(var(--drawer-backdrop) * 0.86);
+    backdrop-filter: blur(4px);
   }
 
   .nav-drawer-scroller {
@@ -381,7 +421,7 @@
     block-size: 100svh;
     padding: 1rem 1.15rem 1.5rem;
     background: linear-gradient(180deg var(--in-oklab), var(--surface-card-alt) 0%, var(--bg-bottom) 100%);
-    border-inline-end: 1px solid var(--border-crimson);
+    border-inline-end: 1px solid var(--border-subtle);
     box-shadow: 12px 0 36px rgba(0, 0, 0, 0.72);
     overflow-y: auto;
     scroll-snap-align: start;
@@ -440,6 +480,7 @@
   .nav-drawer-links a {
     display: flex;
     align-items: center;
+    gap: 0.75rem;
     min-block-size: 44px;
     padding: 0.55rem 0.85rem;
     border-radius: var(--radius-sm);
@@ -451,15 +492,57 @@
     transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   }
 
+  .nav-drawer-links svg {
+    inline-size: 18px;
+    block-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .nav-icon-about {
+    color: var(--coral-link);
+  }
+
+  .nav-icon-maker {
+    color: var(--amber);
+  }
+
+  .nav-icon-stream {
+    color: var(--twitch-purple-bright);
+  }
+
+  .nav-icon-software {
+    color: var(--accent-teal);
+  }
+
+  .nav-icon-blog {
+    color: var(--amber);
+  }
+
   .nav-drawer-links a:hover,
-  .nav-drawer-links a[aria-current="page"] {
+  .nav-drawer-links a[aria-current="page"],
+  .nav-drawer-links a.is-active {
     color: var(--amber);
     background-color: var(--surface-cmd);
     border-color: var(--border-pill);
   }
 
+  .nav-drawer-links a[aria-current="page"],
+  .nav-drawer-links a.is-active {
+    border-inline-start: 3px solid var(--amber);
+  }
+
+  .nav-drawer-section-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-block-end: 0.15rem;
+  }
+
   .nav-drawer-actions {
-    margin-block-start: auto;
+    margin-block-start: 0.35rem;
     padding-block-start: 1rem;
     border-block-start: 1px solid var(--border-subtle);
     display: flex;
@@ -470,6 +553,14 @@
   .nav-drawer-actions .btn {
     inline-size: 100%;
     min-block-size: 44px;
+  }
+
+  .nav-drawer-foot {
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    border-block-start: 1px solid var(--border-subtle);
   }
 
   @supports (animation-timeline: scroll()) {
@@ -502,7 +593,7 @@
   @media (max-width: 959px) {
     html {
       container-type: scroll-state;
-      scroll-padding-top: 4.5rem;
+      scroll-padding-top: 4.25rem;
     }
 
     .site-header {
@@ -597,6 +688,26 @@
     font-size: 0.88rem;
     text-decoration: none;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .btn-icon {
+    inline-size: 16px;
+    block-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .header-twitch-btn:not(.btn-twitch-live),
+  [data-twitch-cta="drawer"]:not(.btn-twitch-live) {
+    background-color: var(--twitch-purple-surface);
+    border-color: var(--twitch-purple-border);
+    color: var(--text-main);
+  }
+
+  .header-twitch-btn:not(.btn-twitch-live):hover,
+  [data-twitch-cta="drawer"]:not(.btn-twitch-live):hover {
+    background-color: var(--twitch-purple-deep);
+    border-color: var(--twitch-purple-bright);
+    color: var(--text-main);
   }
 
   .btn:hover {

@@ -10,8 +10,14 @@
         {{- end }}
       </div>
       <div class="actions">
-        <a href="/blog/index.xml" class="btn btn-secondary">RSS Feed</a>
-        <a href="/" class="btn btn-secondary">Back to Home</a>
+        <a href="/blog/index.xml" class="btn btn-secondary">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor"/></svg>
+          <span>RSS Feed</span>
+        </a>
+        <a href="/" class="btn btn-secondary">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Home</span>
+        </a>
       </div>
     </div>
 
@@ -19,20 +25,15 @@
     {{- $tags := site.Taxonomies.tags -}}
     {{- if or (gt (len $projects) 0) (gt (len $tags) 0) }}
     <div class="taxonomy-strip">
-      {{- if gt (len $projects) 0 }}
-      <span class="taxonomy-strip-label">PROJECTS:</span>
-      <ul class="taxonomy-pills" aria-label="Filter by project">
+      <ul class="taxonomy-pills" aria-label="Filter by project or tag">
+        <li><a class="taxonomy-pill" href="/blog/" aria-current="page">All Posts</a></li>
         {{- range $projects.ByCount }}
         <li><a class="taxonomy-pill" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span class="taxonomy-count">({{ .Count }})</span></a></li>
         {{- end }}
+        {{- if gt (len $tags) 0 }}
+        <li><a class="taxonomy-pill taxonomy-pill-tags" href="/tags/">Tags <span class="taxonomy-count">({{ len $tags }})</span></a></li>
+        {{- end }}
       </ul>
-      {{- end }}
-      {{- if gt (len $tags) 0 }}
-      <span class="taxonomy-strip-label">TAGS:</span>
-      <ul class="taxonomy-pills" aria-label="Browse tags">
-        <li><a class="taxonomy-pill" href="/tags/">All Tags <span class="taxonomy-count">({{ len $tags }})</span></a></li>
-      </ul>
-      {{- end }}
     </div>
     {{- end }}
   </div>

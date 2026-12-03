@@ -1,10 +1,11 @@
 @layer components {
   /* Hero & About */
   .hero-shell {
-    padding: 2rem;
+    padding: 1.75rem 2rem;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.35rem;
+    background: linear-gradient(180deg var(--in-oklab), #241619 0%, var(--surface-card) 100%);
   }
 
   .hero-top {
@@ -16,7 +17,8 @@
 
   @media (min-width: 880px) {
     .hero-top {
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2rem;
     }
   }
 
@@ -25,27 +27,87 @@
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.025em;
-    margin-block-end: 0.6rem;
+    margin-block-end: 0.5rem;
   }
 
   .hero-roles {
     color: var(--text-subtitle);
     font-size: 1.02rem;
     font-weight: 600;
-    margin-block-end: 0.85rem;
+    margin-block-end: 0.75rem;
   }
 
   .hero-bio {
     color: var(--text-body);
     font-size: 0.98rem;
-    max-inline-size: 64ch;
-    margin-block-end: 1.25rem;
+    max-inline-size: 58ch;
+    margin-block-end: 1.15rem;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .hero-actions .btn {
+    padding-inline: 0.78rem;
+    font-size: 0.84rem;
+  }
+
+  .hero-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .hero-specs {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.6rem;
+  }
+
+  .hero-spec-item {
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-deep);
+    border: 1px solid var(--border-subtle);
+    border-inline-start-width: 3px;
+  }
+
+  .hero-spec-amber {
+    border-inline-start-color: var(--amber);
+  }
+
+  .hero-spec-crimson {
+    border-inline-start-color: var(--crimson-bright);
+  }
+
+  .hero-spec-teal {
+    border-inline-start-color: var(--accent-teal);
+  }
+
+  .hero-spec-purple {
+    border-inline-start-color: var(--twitch-purple-bright);
+  }
+
+  .hero-spec-item dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-block-end: 0.15rem;
+  }
+
+  .hero-spec-item dd {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-main);
   }
 
   /* Stream Motto Banner */
@@ -56,7 +118,7 @@
     padding: 1.1rem 1.25rem;
     border-radius: var(--radius-md);
     background: linear-gradient(135deg var(--in-oklab), var(--surface-banner-start) 0%, var(--surface-banner-end) 100%);
-    border: 1.5px solid var(--border-crimson);
+    border: 1px solid var(--border-pill);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
 
@@ -350,7 +412,8 @@
   .cmd-pill {
     display: inline-flex;
     align-items: center;
-    padding: 0.25rem 0.7rem;
+    min-block-size: 34px;
+    padding: 0.3rem 0.78rem;
     border-radius: var(--radius-pill);
     background-color: var(--surface-cmd);
     border: 1px solid var(--border-crimson);
@@ -532,6 +595,71 @@
     background-color: var(--surface-deep);
   }
 
+  /* Semantic Workshop Accents Across Pillars & Sections */
+  .pillars-grid .pillar-card:nth-child(1)::before,
+  #maker .maker-card::before {
+    background: linear-gradient(to right var(--in-oklab), var(--amber-border), var(--amber) 55%, var(--crimson-deep));
+  }
+
+  .pillars-grid .pillar-card:nth-child(1) .pillar-icon-box {
+    border-color: var(--amber-border);
+    background-color: var(--amber-surface);
+  }
+
+  .pillars-grid .pillar-card:nth-child(3)::before,
+  #software .project-card::before,
+  #software .compact-project-card::before {
+    background: linear-gradient(to right var(--in-oklab), var(--accent-teal-border), var(--accent-teal) 55%, var(--crimson-deep));
+  }
+
+  .pillars-grid .pillar-card:nth-child(3) .pillar-icon-box {
+    border-color: var(--accent-teal-border);
+    background-color: var(--accent-teal-surface);
+  }
+
+  .pillars-grid .pillar-card:nth-child(3) .eyebrow,
+  #software .section-heading-copy .eyebrow {
+    color: var(--accent-teal);
+  }
+
+  .pillars-grid .pillar-card:nth-child(4)::before,
+  #stream .stream-shell::before {
+    background: linear-gradient(to right var(--in-oklab), var(--twitch-purple-deep), var(--twitch-purple-bright) 55%, var(--crimson-deep));
+  }
+
+  .pillars-grid .pillar-card:nth-child(4) .pillar-icon-box {
+    border-color: var(--twitch-purple-border);
+    background-color: var(--twitch-purple-surface);
+  }
+
+  #stream .section-heading-copy .eyebrow {
+    color: var(--twitch-purple-bright);
+  }
+
+  #stream .vibe-item:hover {
+    border-color: var(--twitch-purple-border);
+  }
+
+  #software .quick-nav a:hover {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+    background-color: var(--accent-teal-surface);
+  }
+
+  #software .project-card:hover,
+  #software .compact-project-card:hover {
+    border-color: var(--accent-teal-border);
+    box-shadow: 0 12px 30px rgba(15, 39, 40, 0.35);
+  }
+
+  #software .project-title h3 a:hover {
+    color: var(--accent-teal);
+  }
+
+  #software .subtitle {
+    color: var(--accent-teal);
+  }
+
   /* Latest Blog Strip on Home */
   .latest-blog-grid {
     display: grid;
@@ -541,13 +669,7 @@
 
   @media (min-width: 720px) {
     .latest-blog-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1040px) {
-    .latest-blog-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
     }
   }
 
@@ -600,7 +722,26 @@
   .stream-shell,
   .project-card,
   .blog-empty-card {
-    padding: 1.25rem;
+    padding: 1.15rem;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-actions .btn {
+    inline-size: 100%;
+    padding-inline: 0.6rem;
+    font-size: 0.82rem;
+  }
+
+  .hero-specs {
+    gap: 0.45rem;
+  }
+
+  .hero-spec-item {
+    padding: 0.5rem 0.65rem;
   }
 
   .motto-banner {
