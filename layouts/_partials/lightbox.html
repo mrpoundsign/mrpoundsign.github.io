@@ -1,0 +1,12 @@
+<dialog id="screenshot-lightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
+  <div class="lightbox-header">
+    <h1 id="lightbox-caption" class="lightbox-caption">Screenshot preview</h1>
+    <button type="button" class="lightbox-close" autofocus>Close (Esc)</button>
+  </div>
+  <div class="lightbox-body">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" fetchpriority="low">
+  </div>
+</dialog>
+
+{{- $lightboxJS := resources.Get "js/lightbox.js" | minify | fingerprint }}
+<script src="{{ $lightboxJS.RelPermalink }}" integrity="{{ $lightboxJS.Data.Integrity }}" defer></script>

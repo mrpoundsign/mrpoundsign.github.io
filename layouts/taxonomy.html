@@ -1,0 +1,33 @@
+{{- define "main" -}}
+<section aria-labelledby="taxonomy-heading">
+  <div class="surface-card blog-hero">
+    <div class="blog-hero-top">
+      <div>
+        <span class="eyebrow">BROWSE BY {{ .Data.Plural | upper }}</span>
+        <h1 id="taxonomy-heading" tabindex="-1">{{ .Title }}</h1>
+        <p>Explore workshop blog posts grouped by {{ .Data.Singular }}.</p>
+      </div>
+      <div class="actions">
+        <a href="/blog/" class="btn btn-secondary">All Blog Posts</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="{{ .Title }} terms">
+  {{- if gt (len .Data.Terms) 0 }}
+  <div class="taxonomy-grid">
+    {{- range .Data.Terms.ByCount }}
+    <a href="{{ .Page.RelPermalink }}" class="surface-card taxonomy-card">
+      <span class="taxonomy-card-title">{{ .Page.LinkTitle }}</span>
+      <span class="pill">{{ .Count }} {{ if eq .Count 1 }}post{{ else }}posts{{ end }}</span>
+    </a>
+    {{- end }}
+  </div>
+  {{- else }}
+  <article class="surface-card post-shell">
+    <p class="post-summary-lead">No {{ .Data.Plural }} have been tagged in published posts yet.</p>
+  </article>
+  {{- end }}
+</section>
+{{- end -}}

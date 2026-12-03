@@ -1,0 +1,44 @@
+baseURL = "https://mrpoundsign.com/"
+locale = "en-US"
+title = "MrPoundsign"
+enableRobotsTXT = false
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = "tags"
+  project = "projects"
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+  term = ["HTML", "RSS"]
+
+[params]
+  author = "MrPoundsign"
+  description = "MrPoundsign: custom OnShape CAD and 3D printing, 55W CO2 laser builds, Twitch creative/dev livestreams, and open-source local-first creator tools including TownCrier, PoundControl, CrowdDJ, Hearsay, SVGTuber, InkAnim, StreamTanks, and StitchLens."
+  homeTitle = "MrPoundsign — Maker, 3D Modeling, Livestreams & Open-Source Software"
+  ogDescription = "Maker, 3D CAD modeler, 55W CO2 laser tinkerer, Twitch streamer, and author of local-first open-source creator software."
+  ogImage = "/assets/mookie-logo-512.png"
+  googleSiteVerification = "RJ-0Jr9dzDzeXes7Bo1_Vgc5GKHw8R2ADLe-tBge_tU"
+  twitchURL = "https://twitch.tv/mrpoundsign"
+  githubURL = "https://github.com/mrpoundsign"
+  makerworldURL = "https://makerworld.com/@PoundsignDesign"
+  shopURL = "https://poundsigndesign.com/"
+
+[markup]
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    noClasses = true
+    style = "monokai"
+    tabWidth = 2
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false

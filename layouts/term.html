@@ -1,0 +1,41 @@
+{{- define "main" -}}
+<section aria-labelledby="term-heading">
+  <div class="surface-card blog-hero">
+    <div class="blog-hero-top">
+      <div>
+        <span class="eyebrow">{{ .Data.Singular | upper }} ARCHIVE</span>
+        <h1 id="term-heading" tabindex="-1">{{ .Title }}</h1>
+        <p>{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }} filed under {{ .Title }}.</p>
+      </div>
+      <div class="actions">
+        <a href="/{{ .Data.Plural }}/" class="btn btn-secondary">All {{ .Data.Plural | title }}</a>
+        <a href="/blog/" class="btn btn-secondary">All Blog Posts</a>
+        {{- with .OutputFormats.Get "RSS" }}
+        <a href="{{ .RelPermalink }}" class="btn btn-secondary">RSS Feed</a>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Posts for {{ .Title }}">
+  {{- $paginator := .Paginate (.Pages.ByDate.Reverse) -}}
+  <div class="blog-posts-grid">
+    {{- range $paginator.Pages }}
+      {{- partial "post-card.html" (dict "page" . "headingTag" "h2") -}}
+    {{- end }}
+  </div>
+
+  {{- if gt $paginator.TotalPages 1 }}
+  <nav class="pagination" aria-label="Archive pagination">
+    {{- if $paginator.HasPrev }}
+    <a href="{{ $paginator.Prev.URL }}" class="btn btn-secondary">&larr; Newer Posts</a>
+    {{- end }}
+    <span class="pill">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+    {{- if $paginator.HasNext }}
+    <a href="{{ $paginator.Next.URL }}" class="btn btn-secondary">Older Posts &rarr;</a>
+    {{- end }}
+  </nav>
+  {{- end }}
+</section>
+{{- end -}}

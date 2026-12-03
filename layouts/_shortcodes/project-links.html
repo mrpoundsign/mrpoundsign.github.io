@@ -1,0 +1,34 @@
+{{- $name := .Get "name" -}}
+{{- $version := .Get "version" -}}
+{{- $website := .Get "website" -}}
+{{- $repo := .Get "repo" -}}
+{{- $release := .Get "release" -}}
+{{- $docs := .Get "docs" -}}
+{{- $makerworld := .Get "makerworld" -}}
+<aside class="surface-card project-links-bar" aria-label="{{ $name }} links">
+  <div class="project-links-meta">
+    {{- with $name }}
+    <span class="project-links-title">{{ . }}</span>
+    {{- end }}
+    {{- with $version }}
+    <span class="project-links-version">{{ . }}</span>
+    {{- end }}
+  </div>
+  <div class="actions">
+    {{- with $website }}
+    <a href="{{ . }}" class="btn">Project Website</a>
+    {{- end }}
+    {{- with $release }}
+    <a href="{{ . }}" class="btn">Download Release</a>
+    {{- end }}
+    {{- with $makerworld }}
+    <a href="{{ . }}" class="btn">MakerWorld</a>
+    {{- end }}
+    {{- with $docs }}
+    <a href="{{ . }}" class="btn btn-secondary">Docs</a>
+    {{- end }}
+    {{- with $repo }}
+    <a href="{{ . }}" class="btn btn-secondary">GitHub Repo</a>
+    {{- end }}
+  </div>
+</aside>

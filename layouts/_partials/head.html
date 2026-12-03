@@ -1,0 +1,67 @@
+{{- $isHome := .IsHome -}}
+{{- $pageTitle := .Site.Params.homeTitle -}}
+{{- if not $isHome -}}
+  {{- if eq .Kind "404" -}}
+    {{- $pageTitle = printf "Page Not Found — %s" .Site.Title -}}
+  {{- else if .Title -}}
+    {{- $pageTitle = printf "%s — %s" .Title .Site.Title -}}
+  {{- else -}}
+    {{- $pageTitle = .Site.Title -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $description := .Description | default .Params.summary | default .Site.Params.description -}}
+{{- if and (not $isHome) (not .Description) (not .Params.summary) .IsPage -}}
+  {{- $description = .Summary | plainify -}}
+{{- end -}}
+
+{{- $ogType := "website" -}}
+{{- if and .IsPage (eq .Section "blog") -}}
+  {{- $ogType = "article" -}}
+{{- end -}}
+
+{{- $ogImage := .Site.Params.ogImage | absURL -}}
+{{- if .Params.cover -}}
+  {{- with .Resources.GetMatch .Params.cover -}}
+    {{- $ogImage = .Permalink -}}
+  {{- end -}}
+{{- end -}}
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ $pageTitle }}</title>
+<meta name="description" content="{{ $description }}">
+{{- if ne .Kind "404" }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+{{- if and $isHome .Site.Params.googleSiteVerification }}
+<meta name="google-site-verification" content="{{ .Site.Params.googleSiteVerification }}">
+{{- end }}
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/mookie-logo-512.png">
+<link rel="alternate" type="application/rss+xml" title="MrPoundsign Blog RSS" href="{{ "blog/index.xml" | absURL }}">
+
+<meta property="og:type" content="{{ $ogType }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:title" content="{{ $pageTitle }}">
+<meta property="og:description" content="{{ if $isHome }}{{ .Site.Params.ogDescription }}{{ else }}{{ $description }}{{ end }}">
+<meta property="og:image" content="{{ $ogImage }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $pageTitle }}">
+<meta name="twitter:description" content="{{ if $isHome }}{{ .Site.Params.ogDescription }}{{ else }}{{ $description }}{{ end }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+{{- if and .IsPage (eq .Section "blog") }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- if not .Lastmod.IsZero }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- end }}
+
+{{- $themeCSS := resources.Get "css/theme.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $themeCSS.RelPermalink }}" integrity="{{ $themeCSS.Data.Integrity }}">
+{{- $blogCSS := resources.Get "css/blog.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $blogCSS.RelPermalink }}" integrity="{{ $blogCSS.Data.Integrity }}">
+{{- if $isHome }}
+  {{- $homeCSS := resources.Get "css/home.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $homeCSS.RelPermalink }}" integrity="{{ $homeCSS.Data.Integrity }}">
+{{- end }}

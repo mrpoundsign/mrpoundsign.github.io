@@ -1,0 +1,131 @@
+{{- define "main" -}}
+{{- $postType := .Params.post_type | default "devlog" -}}
+{{- $typeLabel := "DEVLOG" -}}
+{{- if eq $postType "roundup" -}}
+  {{- $typeLabel = "WORKSHOP ROUNDUP" -}}
+{{- else if eq $postType "project-update" -}}
+  {{- $typeLabel = "PROJECT UPDATE" -}}
+{{- else if eq $postType "release" -}}
+  {{- $typeLabel = "RELEASE" -}}
+{{- else if eq $postType "build-log" -}}
+  {{- $typeLabel = "BUILD LOG" -}}
+{{- end -}}
+
+<article class="surface-card post-shell" aria-labelledby="post-title">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/blog/">Blog</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ .Title }}</span>
+  </nav>
+
+  <header class="post-header">
+    <span class="eyebrow">{{ $typeLabel }}{{ with .Params.period }} // {{ . }}{{ end }}{{ with .Params.version }} // {{ . }}{{ end }}</span>
+    <h1 id="post-title" tabindex="-1">{{ .Title }}</h1>
+    {{- with .Params.summary }}
+    <p class="post-summary-lead">{{ . }}</p>
+    {{- end }}
+
+    <div class="post-meta-row">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      <span aria-hidden="true">&middot;</span>
+      <span>{{ .ReadingTime }} min read</span>
+      {{- if and (not .Lastmod.IsZero) (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
+      <span aria-hidden="true">&middot;</span>
+      <span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>
+      {{- end }}
+    </div>
+
+    {{- with .GetTerms "projects" }}
+    <ul class="pill-list" aria-label="Related projects">
+      {{- range . }}
+      <li><a class="pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+
+    {{- if or .Params.release_url .Params.repo_url .Params.docs_url .Params.makerworld_url }}
+    <div class="actions">
+      {{- with .Params.release_url }}
+      <a href="{{ . }}" class="btn">Download Release</a>
+      {{- end }}
+      {{- with .Params.makerworld_url }}
+      <a href="{{ . }}" class="btn">View on MakerWorld</a>
+      {{- end }}
+      {{- with .Params.docs_url }}
+      <a href="{{ . }}" class="btn btn-secondary">Documentation</a>
+      {{- end }}
+      {{- with .Params.repo_url }}
+      <a href="{{ . }}" class="btn btn-secondary">GitHub Repo</a>
+      {{- end }}
+    </div>
+    {{- end }}
+  </header>
+
+  {{- if .Params.cover -}}
+    {{- with .Resources.GetMatch .Params.cover -}}
+    <figure class="media-card post-cover-figure">
+      <button type="button" class="media-zoom-btn" aria-label="Enlarge cover image">
+        <img
+          src="{{ .RelPermalink }}"
+          alt="{{ $.Params.cover_alt | default $.Title }}"
+          class="post-cover-img"
+          width="{{ .Width }}"
+          height="{{ .Height }}"
+          fetchpriority="high">
+        <span class="media-zoom-badge" aria-hidden="true">Enlarge</span>
+      </button>
+      {{- with $.Params.cover_caption }}
+      <figcaption>{{ . }}</figcaption>
+      {{- end }}
+    </figure>
+    {{- end -}}
+  {{- end -}}
+
+  {{- if and .Params.show_toc (gt (len .TableOfContents) 32) }}
+  <details class="post-toc">
+    <summary>Table of Contents</summary>
+    {{ .TableOfContents }}
+  </details>
+  {{- end }}
+
+  <div class="post-prose">
+    {{ .Content }}
+  </div>
+
+  <footer class="post-footer">
+    {{- with .GetTerms "tags" }}
+    <div class="post-tags">
+      <span class="taxonomy-strip-label">TAGS:</span>
+      <ul class="pill-list" aria-label="Tags">
+        {{- range . }}
+        <li><a class="pill" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+
+    {{- $prev := .PrevInSection -}}
+    {{- $next := .NextInSection -}}
+    {{- if or $prev $next }}
+    <nav class="post-nav" aria-label="Adjacent blog posts">
+      {{- with $prev }}
+      <a href="{{ .RelPermalink }}" class="surface-card post-nav-card">
+        <span class="eyebrow">&larr; OLDER POST</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+      {{- else }}
+      <div></div>
+      {{- end }}
+      {{- with $next }}
+      <a href="{{ .RelPermalink }}" class="surface-card post-nav-card">
+        <span class="eyebrow">NEWER POST &rarr;</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+      {{- end }}
+    </nav>
+    {{- end }}
+  </footer>
+</article>
+{{- end -}}

@@ -1,0 +1,25 @@
+{{- $src := .Destination -}}
+{{- $res := .Page.Resources.GetMatch .Destination -}}
+{{- $alt := .Text -}}
+{{- $caption := .Title -}}
+<figure class="media-card">
+  <button type="button" class="media-zoom-btn" aria-label="Enlarge image{{ with $alt }}: {{ . }}{{ end }}">
+    {{- if $res }}
+    <img
+      src="{{ $res.RelPermalink }}"
+      alt="{{ $alt }}"
+      width="{{ $res.Width }}"
+      height="{{ $res.Height }}"
+      loading="lazy">
+    {{- else }}
+    <img
+      src="{{ $src | safeURL }}"
+      alt="{{ $alt }}"
+      loading="lazy">
+    {{- end }}
+    <span class="media-zoom-badge" aria-hidden="true">Enlarge</span>
+  </button>
+  {{- with $caption }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>

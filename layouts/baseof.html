@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body id="top">
+  <a class="skip-link visually-hidden" href="{{ if .IsHome }}#about-heading{{ else }}#main-content{{ end }}">Skip to main content</a>
+
+  {{- partial "header.html" . -}}
+
+  <main id="main-content" class="container page-main">
+    {{- block "main" . }}{{ end -}}
+  </main>
+
+  {{- partial "footer.html" . -}}
+  {{- partial "lightbox.html" . -}}
+</body>
+</html>

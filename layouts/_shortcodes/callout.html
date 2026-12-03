@@ -1,0 +1,8 @@
+{{- $type := .Get "type" | default "note" -}}
+{{- $title := .Get "title" | default ($type | upper) -}}
+<aside class="callout callout-{{ $type }}">
+  <span class="callout-title">{{ $title }}</span>
+  <div class="callout-body">
+    {{ .Inner | .Page.RenderString }}
+  </div>
+</aside>

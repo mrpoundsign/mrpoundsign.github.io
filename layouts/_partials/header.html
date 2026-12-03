@@ -1,0 +1,30 @@
+{{- $isHome := .IsHome -}}
+{{- $isBlogSection := or (eq .Section "blog") (eq .Section "projects") (eq .Section "tags") -}}
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{{ if $isHome }}#top{{ else }}/{{ end }}" class="brand">
+      <div class="brand-badge">
+        <img src="/assets/mookie-logo-256.png" alt="MrPoundsign Mookie Design brushstroke pound logo" class="brand-logo" width="256" height="256">
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">MrPoundsign</span>
+        <span class="brand-tagline">Maker &middot; Open-Source Dev &middot; Livestreamer</span>
+      </div>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="{{ if $isHome }}#about{{ else }}/#about{{ end }}">About</a></li>
+        <li><a href="{{ if $isHome }}#maker{{ else }}/#maker{{ end }}">Maker &amp; CAD</a></li>
+        <li><a href="{{ if $isHome }}#stream{{ else }}/#stream{{ end }}">Stream</a></li>
+        <li><a href="{{ if $isHome }}#software{{ else }}/#software{{ end }}">Software</a></li>
+        <li><a href="/blog/"{{ if $isBlogSection }} aria-current="page"{{ end }}>Blog</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-links">
+      <a href="{{ .Site.Params.twitchURL }}" class="btn">Watch on Twitch</a>
+      <a href="{{ .Site.Params.githubURL }}" class="btn btn-secondary">GitHub</a>
+    </div>
+  </div>
+</header>

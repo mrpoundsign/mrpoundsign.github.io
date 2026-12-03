@@ -1,0 +1,78 @@
+{{- define "main" -}}
+<section aria-labelledby="blog-list-heading">
+  <div class="surface-card blog-hero">
+    <div class="blog-hero-top">
+      <div>
+        <span class="eyebrow">WORKSHOP BLOG // PROJECT UPDATES &middot; RELEASES &middot; BUILD LOGS</span>
+        <h1 id="blog-list-heading" tabindex="-1">{{ .Title }}</h1>
+        {{- with .Description }}
+        <p>{{ . }}</p>
+        {{- end }}
+      </div>
+      <div class="actions">
+        <a href="/blog/index.xml" class="btn btn-secondary">RSS Feed</a>
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+      </div>
+    </div>
+
+    {{- $projects := site.Taxonomies.projects -}}
+    {{- $tags := site.Taxonomies.tags -}}
+    {{- if or (gt (len $projects) 0) (gt (len $tags) 0) }}
+    <div class="taxonomy-strip">
+      {{- if gt (len $projects) 0 }}
+      <span class="taxonomy-strip-label">PROJECTS:</span>
+      <ul class="taxonomy-pills" aria-label="Filter by project">
+        {{- range $projects.ByCount }}
+        <li><a class="taxonomy-pill" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span class="taxonomy-count">({{ .Count }})</span></a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+      {{- if gt (len $tags) 0 }}
+      <span class="taxonomy-strip-label">TAGS:</span>
+      <ul class="taxonomy-pills" aria-label="Browse tags">
+        <li><a class="taxonomy-pill" href="/tags/">All Tags <span class="taxonomy-count">({{ len $tags }})</span></a></li>
+      </ul>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<section aria-label="Blog posts">
+  {{- $paginator := .Paginate (.RegularPagesRecursive.ByDate.Reverse) -}}
+  {{- if gt (len $paginator.Pages) 0 }}
+  <div class="blog-posts-grid">
+    {{- range $paginator.Pages }}
+      {{- partial "post-card.html" (dict "page" . "headingTag" "h2") -}}
+    {{- end }}
+  </div>
+
+  {{- if gt $paginator.TotalPages 1 }}
+  <nav class="pagination" aria-label="Blog pagination">
+    {{- if $paginator.HasPrev }}
+    <a href="{{ $paginator.Prev.URL }}" class="btn btn-secondary">&larr; Newer Posts</a>
+    {{- end }}
+    <span class="pill">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+    {{- if $paginator.HasNext }}
+    <a href="{{ $paginator.Next.URL }}" class="btn btn-secondary">Older Posts &rarr;</a>
+    {{- end }}
+  </nav>
+  {{- end }}
+  {{- else }}
+  <article class="surface-card post-shell">
+    <div class="post-header">
+      <span class="eyebrow">COMING SOON // WORKSHOP LOGS</span>
+      <h2>No posts published yet</h2>
+      <p class="post-summary-lead">
+        This space will collect project updates, workshop roundups, and releases across TownCrier, PoundControl, CrowdDJ, Hearsay, SVGTuber, InkAnim, StreamTanks, and StitchLens alongside OnShape CAD &amp; 3D printing build logs and 55W CO2 laser experiments.
+      </p>
+    </div>
+    <div class="actions">
+      <a href="/blog/index.xml" class="btn">Subscribe via RSS</a>
+      <a href="/#software" class="btn btn-secondary">Explore Software Suite</a>
+      <a href="/#maker" class="btn btn-secondary">Explore Maker &amp; CAD</a>
+    </div>
+  </article>
+  {{- end }}
+</section>
+{{- end -}}
