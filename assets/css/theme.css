@@ -30,6 +30,12 @@
   --amber: #f0ad4e;
   --coral-link: #ff8080;
 
+  --twitch-purple: #9146ff;
+  --twitch-purple-bright: #a970ff;
+  --twitch-purple-deep: #5c16c5;
+  --twitch-purple-hover: #772ce8;
+  --twitch-purple-surface: #221038;
+
   --text-main: #f6f7f9;
   --text-body: #d8d4d6;
   --text-subtitle: #c9bdc0;
@@ -333,6 +339,62 @@
     background-color: var(--surface-cmd);
     border-color: var(--crimson-bright);
     color: var(--amber);
+  }
+
+  /* Twitch Live Status (Pulsing Twitch Purple) */
+  @keyframes twitch-live-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.75;
+    }
+    70%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  .btn-twitch-live {
+    background-color: var(--twitch-purple-deep);
+    border-color: var(--twitch-purple-bright);
+    color: var(--text-main);
+    box-shadow: 0 0 18px rgba(145, 70, 255, 0.35);
+  }
+
+  .btn-twitch-live:hover {
+    background-color: var(--twitch-purple-hover);
+    border-color: var(--twitch-purple-bright);
+    color: var(--text-main);
+  }
+
+  .twitch-live-dot {
+    position: relative;
+    display: inline-block;
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    background-color: var(--twitch-purple-bright);
+    flex-shrink: 0;
+  }
+
+  .twitch-live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: var(--twitch-purple-bright);
+    opacity: 0;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: twitch-live-pulse 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+  }
+
+  .live-pill.is-live {
+    background-color: var(--twitch-purple-surface);
+    border-color: var(--twitch-purple-bright);
+    color: var(--text-main);
   }
 
   /* Main Layout */
@@ -725,6 +787,17 @@
 
   .btn {
     border-color: ButtonBorder;
+  }
+
+  .btn-twitch-live,
+  .live-pill.is-live {
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .twitch-live-dot {
+    background-color: HighlightText;
   }
 
   a:focus-visible,

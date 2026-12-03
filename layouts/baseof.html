@@ -14,5 +14,7 @@
 
   {{- partial "footer.html" . -}}
   {{- partial "lightbox.html" . -}}
+  {{- $twitchJS := resources.Get "js/twitch-live.js" | minify | fingerprint }}
+  <script src="{{ $twitchJS.RelPermalink }}" integrity="{{ $twitchJS.Data.Integrity }}" defer></script>
 </body>
 </html>
